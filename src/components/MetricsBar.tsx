@@ -8,6 +8,7 @@ import { formatAmount } from "@/lib/format";
 import { StatCard } from "./StatCard";
 import { Card } from "./Card";
 import { Spinner } from "./Spinner";
+// import { TableSkeleton } from "./TableSkeleton";
 
 /** Refresh interval for live metrics, in milliseconds. */
 const REFRESH_MS = 15_000;
@@ -34,7 +35,23 @@ export function MetricsBar() {
   if (state.status === "loading") {
     return (
       <Card>
-        <Spinner label="Loading metrics…" />
+        <div className="flex items-start gap-2">
+          <div className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <Card key={i}>
+                <div className="animate-pulse">
+                  {/* Label */}
+                  <div className="h-3 w-20 rounded bg-zinc-800" />
+                  <div className="mt-3 h-7 w-16 rounded bg-zinc-700" />
+                  <div className="mt-2 h-3 w-12 rounded bg-zinc-800" />
+                </div>
+              </Card>
+            ))}
+          </div>
+          {/* Refresh button placeholder */}
+          <div className="mt-1 h-6 w-6 animate-pulse rounded-full bg-zinc-800" />
+        </div>
+
       </Card>
     );
   }
